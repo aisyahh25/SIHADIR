@@ -6,9 +6,9 @@
 ---
 
 ## Tech Stack
-- **Backend:** Node.js (Express), MySQL (`mysql2`), JWT, `bcryptjs`, `zod`, `multer`, `xlsx`
+- **Backend:** Node.js (Express), SQLite (`node:sqlite` bawaan Node 24) / MySQL (`mysql2`), JWT, `bcryptjs`, `zod`, `multer`, `xlsx`
 - **Frontend:** React 19, Vite, Tailwind CSS, React Router, Lucide Icons, `qrcode`, `jspdf`, `html5-qrcode`
-- **Database:** MySQL 8.0+ (12 tabel sesuai PRD + indexing pada `nis`, `nip`, `code`, `date`)
+- **Database:** 12 tabel sesuai PRD + indexing pada `nis`, `nip`, `code`, `date` (mendukung `DB_CLIENT=sqlite` untuk jalan instan atau `DB_CLIENT=mysql`)
 
 ---
 
@@ -38,14 +38,15 @@ sihadir-capstone/
 ## Instalasi & Menjalankan Secara Lokal
 
 ### 1. Prasyarat
-- Node.js >= 20
-- MySQL 8.0+ (misal melalui Laragon)
+- Node.js >= 24 (mendukung `node:sqlite` bawaan tanpa instalasi MySQL tambahan)
+- *(Opsional)* MySQL 8.0+ (misal melalui Laragon) jika ingin mengatur `DB_CLIENT=mysql`
 
 ### 2. Setup Backend & Database
 ```powershell
 cd backend
 copy .env.example .env
-# Sesuaikan konfigurasi DB_HOST, DB_USER, DB_PASSWORD, DB_NAME, JWT_SECRET di .env
+# Default menggunakan DB_CLIENT=sqlite (otomatis membuat backend/data/sihadir.sqlite)
+# Jika ingin memakai MySQL, ubah DB_CLIENT=mysql dan sesuaikan DB_HOST/DB_USER/DB_NAME di .env
 
 npm install
 npm run migrate
