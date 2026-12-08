@@ -1,15 +1,17 @@
 export function errorHandler(err, req, res, _next) {
-  if (err?.code === 'ER_DUP_ENTRY') {
+  const msg = String(err?.message || '');
+
+  if (err?.code === 'ER_DUP_ENTRY' || msg.includes('UNIQUE constraint failed')) {
     return res.status(409).json({
       success: false,
       message: 'Data duplikat terdeteksi. Periksa kembali NIS, NIP, Username, atau Nama Kelas.'
     });
   }
 
-  if (err?.code === 'ER_ROW_IS_REFERENCED_2') {
+  if (err?.code === 'ER_ROW_IS_REFERENCED_2' || msg.includes('FOREIGN KEY constraint failed')) {
     return res.status(409).json({
       success: false,
-      message: 'Data tidak dapat dihapus karena masih digunakan oleh entitas lain.'
+      message: 'Data tidak dapat dihapus atau disimpan karena keterkaitan referensi entitas lain.'
     });
   }
 

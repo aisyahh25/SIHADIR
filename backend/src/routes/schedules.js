@@ -30,7 +30,15 @@ export function createSchedulesRouter(db, { authenticate, authorize }) {
                 c.class_name
          FROM schedules sc
          LEFT JOIN classes c ON c.id = sc.class_id
-         ORDER BY FIELD(sc.day_of_week, 'senin', 'selasa', 'rabu', 'kamis', 'jumat', 'sabtu'),
+         ORDER BY CASE sc.day_of_week
+                    WHEN 'senin' THEN 1
+                    WHEN 'selasa' THEN 2
+                    WHEN 'rabu' THEN 3
+                    WHEN 'kamis' THEN 4
+                    WHEN 'jumat' THEN 5
+                    WHEN 'sabtu' THEN 6
+                    ELSE 7
+                  END,
                   sc.class_id IS NOT NULL, c.class_name ASC`
       );
       return res.json({ success: true, data: rows });
